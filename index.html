@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FaceLook - Sign In</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #fef7f0;
+      --bg-secondary: #fff5eb;
+      --bg-card: #ffffff;
+      --fg-primary: #1a1a1a;
+      --fg-secondary: #5a5a5a;
+      --fg-muted: #8a8a8a;
+      --accent: #ff6b35;
+      --accent-hover: #e55a28;
+      --accent-soft: rgba(255, 107, 53, 0.12);
+      --border: #e8ddd4;
+      --input-bg: #faf6f2;
+      --shadow: rgba(255, 107, 53, 0.15);
+      --glow: rgba(255, 107, 53, 0.3);
+    }
+
+    [data-theme="mint"] {
+      --bg-primary: #f0fdf4;
+      --bg-secondary: #ecfdf5;
+      --bg-card: #ffffff;
+      --fg-primary: #0f2922;
+      --fg-secondary: #3d5a50;
+      --fg-muted: #6b8f7f;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: rgba(5, 150, 105, 0.1);
+      --border: #d1e7dd;
+      --input-bg: #f0fdf4;
+      --shadow: rgba(5, 150, 105, 0.15);
+      --glow: rgba(5, 150, 105, 0.3);
+    }
+
+    [data-theme="cyber"] {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #16161f;
+      --fg-primary: #f0f0f5;
+      --fg-secondary: #b0b0c0;
+      --fg-muted: #6a6a7a;
+      --accent: #00d4ff;
+      --accent-hover: #00b8e6;
+      --accent-soft: rgba(0, 212, 255, 0.1);
+      --border: #2a2a3a;
+      --input-bg: #1a1a25;
+      --shadow: rgba(0, 212, 255, 0.2);
+      --glow: rgba(0, 212, 255, 0.4);
+    }
+
+    [data-theme="gold"] {
+      --bg-primary: #0d0d0d;
+      --bg-secondary: #141414;
+      --bg-card: #1a1a1a;
+      --fg-primary: #faf8f5;
+      --fg-secondary: #c0b8a8;
+      --fg-muted: #8a8070;
+      --accent: #d4a853;
+      --accent-hover: #c49a47;
+      --accent-soft: rgba(212, 168, 83, 0.1);
+      --border: #2d2820;
+      --input-bg: #1f1f1f;
+      --shadow: rgba(212, 168, 83, 0.15);
+      --glow: rgba(212, 168, 83, 0.35);
+    }
+
+    * {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--fg-primary);
+      transition: background-color 0.5s ease, color 0.3s ease;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .bg-card { background-color: var(--bg-card); }
+    .bg-secondary { background-color: var(--bg-secondary); }
+    .text-primary { color: var(--fg-primary); }
+    .text-secondary { color: var(--fg-secondary); }
+    .text-muted { color: var(--fg-muted); }
+    .text-accent { color: var(--accent); }
+    .border-themed { border-color: var(--border); }
+    .bg-input { background-color: var(--input-bg); }
+    .bg-accent { background-color: var(--accent); }
+    .bg-accent-soft { background-color: var(--accent-soft); }
+    .hover-accent:hover { background-color: var(--accent-hover); }
+
+    .input-field {
+      background-color: var(--input-bg);
+      border: 2px solid var(--border);
+      color: var(--fg-primary);
+      transition: all 0.3s ease;
+    }
+
+    .input-field:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .input-field::placeholder {
+      color: var(--fg-muted);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: white;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px var(--shadow);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .theme-btn {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border);
+      color: var(--fg-secondary);
+      transition: all 0.3s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .theme-btn.active {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .float-label {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--fg-muted);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      font-size: 16px;
+    }
+
+    .input-wrapper input:focus + .float-label,
+    .input-wrapper input:not(:placeholder-shown) + .float-label {
+      top: 0;
+      font-size: 12px;
+      background-color: var(--bg-card);
+      padding: 0 8px;
+      color: var(--accent);
+      transform: translateY(-50%);
+    }
+
+    .card-shadow {
+      box-shadow: 0 25px 50px -12px var(--shadow), 0 0 0 1px var(--border);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+      20%, 40%, 60%, 80% { transform: translateX(5px); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes snackbarIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes snackbarOut {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+    }
+
+    .animate-slide-up {
+      animation: slideUp 0.6s ease forwards;
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .animate-shake {
+      animation: shake 0.5s ease;
+    }
+
+    .spinner {
+      animation: spin 1s linear infinite;
+    }
+
+    .snackbar-enter {
+      animation: snackbarIn 0.4s ease forwards;
+    }
+
+    .snackbar-exit {
+      animation: snackbarOut 0.4s ease forwards;
+    }
+
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    .stagger-5 { animation-delay: 0.5s; }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 400px;
+      height: 400px;
+      background: var(--accent);
+      top: -100px;
+      right: -100px;
+      opacity: 0.15;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: var(--accent);
+      bottom: -50px;
+      left: -50px;
+      opacity: 0.1;
+    }
+
+    .pattern-bg {
+      background-image: radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0);
+      background-size: 40px 40px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .focus-visible:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen pattern-bg overflow-x-hidden">
+  <!-- Decorative Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- Theme Switcher -->
+  <div class="fixed top-4 right-4 z-50 flex gap-2 opacity-0 animate-fade-in" style="animation-delay: 0.6s; animation-fill-mode: forwards;">
+    <button class="theme-btn px-3 py-2 rounded-lg text-sm font-medium focus-visible active" data-theme-btn="coral" aria-label="Coral theme">
+      Coral
+    </button>
+    <button class="theme-btn px-3 py-2 rounded-lg text-sm font-medium focus-visible" data-theme-btn="mint" aria-label="Mint theme">
+      Mint
+    </button>
+    <button class="theme-btn px-3 py-2 rounded-lg text-sm font-medium focus-visible" data-theme-btn="cyber" aria-label="Cyber theme">
+      Cyber
+    </button>
+    <button class="theme-btn px-3 py-2 rounded-lg text-sm font-medium focus-visible" data-theme-btn="gold" aria-label="Gold theme">
+      Gold
+    </button>
+  </div>
+
+  <!-- Main Container -->
+  <main class="min-h-screen flex items-center justify-center px-4 py-12 md:py-20">
+    <div class="w-full max-w-md">
+      <!-- Logo & Header -->
+      <div class="text-center mb-8 opacity-0 animate-slide-up stagger-1">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-accent mb-4 card-shadow">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+          </svg>
+        </div>
+        <h1 class="font-display text-3xl md:text-4xl font-bold text-primary mb-2">FaceLook</h1>
+        <p class="text-secondary text-base">See what the world is looking at</p>
+      </div>
+
+      <!-- Login Card -->
+      <div class="bg-card rounded-3xl p-6 md:p-8 card-shadow opacity-0 animate-slide-up stagger-2">
+        <h2 class="font-display text-xl font-semibold text-primary mb-6">Sign in to your account</h2>
+        
+        <form id="loginForm" novalidate>
+          <!-- Email Field -->
+          <div class="input-wrapper relative mb-5">
+            <input 
+              type="email" 
+              id="email" 
+              name="email"
+              class="input-field w-full px-4 py-4 rounded-xl text-base focus-visible"
+              placeholder=" "
+              autocomplete="email"
+              aria-describedby="emailError"
+            >
+            <label for="email" class="float-label">Email address</label>
+            <p id="emailError" class="text-red-500 text-sm mt-1 hidden" role="alert"></p>
+          </div>
+
+          <!-- Password Field -->
+          <div class="input-wrapper relative mb-5">
+            <input 
+              type="password" 
+              id="password" 
+              name="password"
+              class="input-field w-full px-4 py-4 pr-12 rounded-xl text-base focus-visible"
+              placeholder=" "
+              autocomplete="current-password"
+              aria-describedby="passwordError"
+            >
+            <label for="password" class="float-label">Password</label>
+            <button 
+              type="button" 
+              id="togglePassword"
+              class="absolute right-4 top-1/2 -translate-y-1/2 text-muted hover:text-accent transition-colors focus-visible rounded p-1"
+              aria-label="Toggle password visibility"
+            >
+              <svg id="eyeIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+              <svg id="eyeOffIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+              </svg>
+            </button>
+            <p id="passwordError" class="text-red-500 text-sm mt-1 hidden" role="alert"></p>
+          </div>
+
+          <!-- Remember & Forgot -->
+          <div class="flex items-center justify-between mb-6">
+            <label class="flex items-center gap-2 cursor-pointer group">
+              <input type="checkbox" id="remember" class="w-4 h-4 rounded border-themed bg-input accent-accent focus-visible">
+              <span class="text-secondary text-sm group-hover:text-primary transition-colors">Remember me</span>
+            </label>
+            <a href="#" class="text-accent text-sm font-medium hover:underline focus-visible rounded">Forgot password?</a>
+          </div>
+
+          <!-- Submit Button -->
+          <button 
+            type="submit" 
+            id="submitBtn"
+            class="btn-primary w-full py-4 rounded-xl font-semibold text-base flex items-center justify-center gap-2 focus-visible"
+          >
+            <span id="btnText">Sign In</span>
+            <svg id="btnSpinner" class="w-5 h-5 spinner hidden" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-4 my-6">
+          <div class="flex-1 h-px bg-themed border-themed"></div>
+          <span class="text-muted text-sm">or continue with</span>
+          <div class="flex-1 h-px bg-themed border-themed"></div>
+        </div>
+
+        <!-- Social Buttons -->
+        <div class="grid grid-cols-3 gap-3">
+          <button class="theme-btn py-3 rounded-xl flex items-center justify-center gap-2 focus-visible" aria-label="Sign in with Google">
+            <svg class="w-5 h-5" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+          </button>
+          <button class="theme-btn py-3 rounded-xl flex items-center justify-center gap-2 focus-visible" aria-label="Sign in with Apple">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+            </svg>
+          </button>
+          <button class="theme-btn py-3 rounded-xl flex items-center justify-center gap-2 focus-visible" aria-label="Sign in with Twitter">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Sign Up Link -->
+        <p class="text-center text-secondary text-sm mt-6">
+          Don't have an account? 
+          <a href="#" class="text-accent font-medium hover:underline focus-visible rounded">Create one</a>
+        </p>
+      </div>
+
+      <!-- Footer -->
+      <p class="text-center text-muted text-xs mt-6 opacity-0 animate-fade-in" style="animation-delay: 0.8s; animation-fill-mode: forwards;">
+        By signing in, you agree to our Terms of Service and Privacy Policy
+      </p>
+    </div>
+  </main>
+
+  <!-- Snackbar Container -->
+  <div id="snackbarContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2" aria-live="polite"></div>
+
+  <script>
+    // Initialize theme
+    const themes = ['coral', 'mint', 'cyber', 'gold'];
+    let currentTheme = 'coral';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+    // Theme Switcher
+    const themeBtns = document.querySelectorAll('[data-theme-btn]');
+    themeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const theme = btn.dataset.themeBtn;
+        if (theme === currentTheme) return;
+        
+        currentTheme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        
+        themeBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        showSnackbar(`Switched to ${theme.charAt(0).toUpperCase() + theme.slice(1)} theme`, 'info');
+      });
+    });
+
+    // Form Elements
+    const form = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const btnSpinner = document.getElementById('btnSpinner');
+    const togglePassword = document.getElementById('togglePassword');
+    const eyeIcon = document.getElementById('eyeIcon');
+    const eyeOffIcon = document.getElementById('eyeOffIcon');
+
+    // Password Toggle
+    togglePassword.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+      eyeIcon.classList.toggle('hidden', !isPassword);
+      eyeOffIcon.classList.toggle('hidden', isPassword);
+    });
+
+    // Validation
+    function validateEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email);
+    }
+
+    function showError(input, errorEl, message) {
+      input.classList.add('animate-shake');
+      input.style.borderColor = '#ef4444';
+      errorEl.textContent = message;
+      errorEl.classList.remove('hidden');
+      
+      setTimeout(() => {
+        input.classList.remove('animate-shake');
+      }, 500);
+    }
+
+    function clearError(input, errorEl) {
+      input.style.borderColor = '';
+      errorEl.classList.add('hidden');
+    }
+
+    // Form Submit
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const emailError = document.getElementById('emailError');
+      const passwordError = document.getElementById('passwordError');
+      let hasError = false;
+
+      // Clear previous errors
+      clearError(emailInput, emailError);
+      clearError(passwordInput, passwordError);
+
+      // Validate Email
+      if (!emailInput.value.trim()) {
+        showError(emailInput, emailError, 'Email address is required');
+        hasError = true;
+      } else if (!validateEmail(emailInput.value)) {
+        showError(emailInput, emailError, 'Please enter a valid email address');
+        hasError = true;
+      }
+
+      // Validate Password
+      if (!passwordInput.value) {
+        showError(passwordInput, passwordError, 'Password is required');
+        hasError = true;
+      } else if (passwordInput.value.length < 6) {
+        showError(passwordInput, passwordError, 'Password must be at least 6 characters');
+        hasError = true;
+      }
+
+      if (hasError) {
+        showSnackbar('Please fix the errors above', 'error');
+        return;
+      }
+
+      // Show Loading
+      submitBtn.disabled = true;
+      btnText.textContent = 'Signing in...';
+      btnSpinner.classList.remove('hidden');
+
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 2000));
+
+      // Hide Loading
+      submitBtn.disabled = false;
+      btnText.textContent = 'Sign In';
+      btnSpinner.classList.add('hidden');
+
+      // Show Success
+      showSnackbar('Successfully signed in! Redirecting...', 'success');
+      
+      // Reset form
+      form.reset();
+    });
+
+    // Clear errors on input
+    emailInput.addEventListener('input', () => {
+      clearError(emailInput, document.getElementById('emailError'));
+    });
+
+    passwordInput.addEventListener('input', () => {
+      clearError(passwordInput, document.getElementById('passwordError'));
+    });
+
+    // Snackbar System
+    function showSnackbar(message, type = 'info') {
+      const container = document.getElementById('snackbarContainer');
+      const snackbar = document.createElement('div');
+      
+      const bgColors = {
+        success: 'bg-emerald-500',
+        error: 'bg-red-500',
+        info: 'bg-accent'
+      };
+
+      const icons = {
+        success: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>',
+        error: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>',
+        info: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'
+      };
+
+      snackbar.className = `snackbar-enter flex items-center gap-3 px-4 py-3 rounded-xl ${bgColors[type]} text-white shadow-lg max-w-sm`;
+      snackbar.innerHTML = `
+        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          ${icons[type]}
+        </svg>
+        <span class="text-sm font-medium">${message}</span>
+        <button class="ml-2 hover:opacity-70 transition-opacity focus-visible rounded" aria-label="Close notification">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      `;
+
+      container.appendChild(snackbar);
+
+      // Close button
+      const closeBtn = snackbar.querySelector('button');
+      closeBtn.addEventListener('click', () => removeSnackbar(snackbar));
+
+      // Auto remove after 4 seconds
+      setTimeout(() => removeSnackbar(snackbar), 4000);
+    }
+
+    function removeSnackbar(snackbar) {
+      if (!snackbar.parentNode) return;
+      snackbar.classList.remove('snackbar-enter');
+      snackbar.classList.add('snackbar-exit');
+      setTimeout(() => snackbar.remove(), 400);
+    }
+
+    // Intersection Observer for scroll reveal
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Keyboard navigation enhancement
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        document.body.classList.add('keyboard-nav');
+      }
+    });
+
+    document.addEventListener('mousedown', () => {
+      document.body.classList.remove('keyboard-nav');
+    });
+  </script>
+</body>
+</html>
